@@ -70,7 +70,7 @@
         .festive-card {
             background: linear-gradient(135deg, #ffffff, #f0f8ff);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.5) inset;
-            border: 3px solid #christmas-red;
+            border: 3px solid #B71C1C;
             transition: transform 0.3s ease;
         }
 
@@ -101,6 +101,15 @@
             </h1>
             <p class="text-xl text-christmas-gold mt-2">Home of Santa's Workshop</p>
         </header>
+
+        <!-- NEW: Christmas Countdown Display -->
+        <div id="countdown-container" class="text-center mb-8">
+            <div id="countdown-display"
+                 class="bg-christmas-gold text-christmas-red font-bold py-4 px-6 rounded-full text-2xl md:text-4xl shadow-xl border-4 border-christmas-red transition-all duration-500">
+                <span id="countdown-icon" class="inline-block mr-2">🎁</span>
+                <span id="countdown-text">... Counting Down to Christmas ...</span>
+            </div>
+        </div>
 
         <!-- Main Content Grid -->
         <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -187,7 +196,6 @@
         // --- Naughty or Nice List Logic ---
 
         // Simple hardcoded list for demonstration.
-        // If a name is here, they are Nice. If a name is here with a star, they are Naughty.
         const naughtyList = ["Kevin McCallister", "Grinch", "Scrooge"];
         const niceList = ["Clara Stahlbaum", "Buddy", "Hermey"];
 
@@ -267,7 +275,48 @@
             }, 5000);
         }
 
-        // --- Snow Effect Generator ---
+        // --- Christmas Countdown Logic ---
+        function updateCountdown() {
+            const countdownDisplay = document.getElementById('countdown-text');
+            const christmasDate = new Date("December 25, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+
+            // Find the distance between now and the Christmas date
+            let distance = christmasDate - now;
+
+            // Handle case where countdown is over
+            if (distance < 0) {
+                // Check if today is December 25th
+                const today = new Date();
+                if (today.getDate() === 25 && today.getMonth() === 11) { // Month 11 is December
+                    document.getElementById('countdown-icon').innerHTML = '🎄';
+                    countdownDisplay.innerHTML = "MERRY CHRISTMAS! The magic is here! 🎅";
+                    // Stop the interval
+                    if (window.countdownInterval) {
+                        clearInterval(window.countdownInterval);
+                    }
+                    return;
+                }
+                
+                // If it's after Christmas 2025, calculate for the next year
+                const nextChristmas = new Date(today.getFullYear() + 1, 11, 25).getTime();
+                distance = nextChristmas - now;
+            }
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result, ensuring two digits for hours, minutes, and seconds
+            countdownDisplay.innerHTML = `
+                ${days}d ${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s
+            `;
+        }
+
+
+        // --- Snow Effect Generator and Initializer ---
         document.addEventListener('DOMContentLoaded', () => {
             const snowContainer = document.getElementById('snow-container');
             const numSnowflakes = 50;
@@ -296,6 +345,10 @@
 
                 snowContainer.appendChild(flake);
             }
+            
+            // Initialize the Christmas Countdown and set it to update every second
+            updateCountdown();
+            window.countdownInterval = setInterval(updateCountdown, 1000);
         });
     </script>
 </body>

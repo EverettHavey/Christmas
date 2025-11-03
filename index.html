@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The North Pole Portal</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Set Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'christmas-red': '#B71C1C', // Deep Crimson
+                        'christmas-green': '#1B5E20', // Forest Green
+                        'christmas-gold': '#FFD700', // Gold
+                        'winter-blue': '#E0F7FA', // Light Ice Blue
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for the snow effect and card background */
+        body {
+            background-color: #1a1a2e; /* Dark winter night background */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Snow styles */
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: snowfall linear infinite;
+        }
+
+        /* Keyframes for the snow animation */
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-100vh);
+            }
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Text shadow for headings */
+        .text-shadow-light {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Festive Card Styling */
+        .festive-card {
+            background: linear-gradient(135deg, #ffffff, #f0f8ff);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.5) inset;
+            border: 3px solid #christmas-red;
+            transition: transform 0.3s ease;
+        }
+
+        .festive-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .button-primary {
+            transition: all 0.2s ease;
+        }
+
+        .button-primary:hover {
+            box-shadow: 0 4px 8px rgba(255, 215, 0, 0.5);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+    <!-- Snow Container -->
+    <div class="snow" id="snow-container"></div>
+
+    <div class="relative z-10 p-4 md:p-8">
+        <!-- Header -->
+        <header class="text-center py-6 bg-christmas-red rounded-xl shadow-2xl mb-8 border-b-4 border-christmas-gold">
+            <h1 class="text-4xl md:text-6xl font-serif text-white text-shadow-light tracking-wide">
+                Welcome to The North Pole Portal
+            </h1>
+            <p class="text-xl text-christmas-gold mt-2">Home of Santa's Workshop</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- 1. Naughty or Nice Checker Card (Interactive) -->
+            <div id="naughty-nice-checker" class="lg:col-span-1 festive-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-bold text-christmas-red mb-4 border-b-2 border-christmas-red pb-2">
+                    Naughty or Nice List Check
+                </h2>
+                <p class="mb-4 text-gray-700">See which list you're on before the big night! Enter your name below:</p>
+
+                <input type="text" id="userName" placeholder="Your Full Name"
+                       class="w-full p-3 mb-4 border-2 border-christmas-green rounded-lg focus:ring-christmas-red focus:border-christmas-red font-semibold">
+
+                <button onclick="checkList()"
+                        class="button-primary w-full bg-christmas-green text-white font-bold py-3 rounded-xl hover:bg-green-700 text-lg">
+                    Check the List!
+                </button>
+
+                <!-- Result Display -->
+                <div id="resultMessage" class="mt-6 text-center text-xl font-bold p-3 rounded-lg border-2" style="display:none;">
+                    <!-- Result will be inserted here -->
+                </div>
+            </div>
+
+            <!-- 2. The Departments (Informative Cards) -->
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Toy Factory -->
+                <div class="festive-card p-6 rounded-2xl border-christmas-green">
+                    <h3 class="text-xl font-bold text-christmas-green flex items-center mb-3">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5V14H8V10h3V6.5L15.5 12 11 17.5z"/></svg>
+                        The Toy Factory
+                    </h3>
+                    <p class="text-gray-700">The heart of the North Pole! Elves are working around the clock preparing the gifts. We manufacture millions of unique presents daily, powered entirely by Christmas spirit and hot cocoa. Check back soon for a live toy tracker!</p>
+                </div>
+
+                <!-- Reindeer Stables -->
+                <div class="festive-card p-6 rounded-2xl border-christmas-green">
+                    <h3 class="text-xl font-bold text-christmas-green flex items-center mb-3">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 13.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 4c-1.84 0-3.35-1.28-3.82-3h-2.16c-.47 1.72-1.98 3-3.82 3-2.21 0-4-1.79-4-4s1.79-4 4-4c1.84 0 3.35 1.28 3.82 3h2.16c.47-1.72 1.98-3 3.82-3 2.21 0 4 1.79 4 4s-1.79 4-4 4z"/></svg>
+                        Reindeer Stables
+                    </h3>
+                    <p class="text-gray-700">Dasher, Dancer, Prancer, and the whole team are in rigorous flight training. We track their magic mileage daily to ensure optimal speed and agility for the Christmas Eve delivery run. Hay and carrots are served fresh!</p>
+                </div>
+
+                <!-- Santa's Office -->
+                <div class="festive-card p-6 rounded-2xl md:col-span-2 border-christmas-green">
+                    <h3 class="text-xl font-bold text-christmas-green flex items-center mb-3">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                        Santa's Office
+                    </h3>
+                    <p class="text-gray-700">Santa is busy reviewing the *Official* Naughty and Nice List, planning routes, and double-checking toy inventories. Head over to the Letter section below to send him your final requests before the big day!</p>
+                </div>
+            </div>
+
+            <!-- 3. Letter to Santa (Form) -->
+            <div class="lg:col-span-3 festive-card p-8 rounded-2xl">
+                <h2 class="text-3xl font-bold text-christmas-red mb-6 border-b-2 border-christmas-red pb-3">
+                    Write Your Letter to Santa
+                </h2>
+                <textarea id="letterContent" rows="8" placeholder="Dear Santa, I hope you and the reindeer are doing well. For Christmas, I would really like..."
+                          class="w-full p-4 mb-4 border-2 border-christmas-green rounded-lg focus:ring-christmas-red focus:border-christmas-red"></textarea>
+
+                <button onclick="submitLetter()"
+                        class="button-primary w-full md:w-auto bg-christmas-red text-white font-bold py-3 px-8 rounded-xl hover:bg-red-700 text-lg">
+                    Send Letter via Magic Mail
+                </button>
+
+                <div id="letterConfirmation" class="mt-4 text-center text-lg font-semibold text-christmas-green" style="display:none;">
+                    <!-- Confirmation message here -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-10 py-4 text-winter-blue">
+            &copy; 2025 The North Pole. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        // --- Naughty or Nice List Logic ---
+
+        // Simple hardcoded list for demonstration.
+        // If a name is here, they are Nice. If a name is here with a star, they are Naughty.
+        const naughtyList = ["Kevin McCallister", "Grinch", "Scrooge"];
+        const niceList = ["Clara Stahlbaum", "Buddy", "Hermey"];
+
+        // Function to deterministically check the list (for fun)
+        function checkList() {
+            const nameInput = document.getElementById('userName');
+            const resultDiv = document.getElementById('resultMessage');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = "mt-6 text-center text-xl font-bold p-3 rounded-lg border-2 bg-yellow-100 border-yellow-500 text-yellow-700";
+                resultDiv.innerHTML = "Please enter your name for the official check!";
+                return;
+            }
+
+            // Standardize name for checking
+            const lowerCaseName = name.toLowerCase();
+            let verdict;
+            let themeClass;
+
+            // 1. Check hardcoded lists first
+            if (niceList.map(n => n.toLowerCase()).includes(lowerCaseName)) {
+                verdict = `${name}, congratulations! You are on the Nice List!`;
+                themeClass = "bg-green-100 border-christmas-green text-christmas-green";
+            } else if (naughtyList.map(n => n.toLowerCase()).includes(lowerCaseName)) {
+                verdict = `${name}, oh no! You are on the Naughty List! Maybe next year?`;
+                themeClass = "bg-red-100 border-christmas-red text-christmas-red";
+            } else {
+                // 2. Deterministic "random" check for non-listed names
+                // Uses the sum of character codes to determine the verdict.
+                let sumOfCodes = 0;
+                for (let i = 0; i < lowerCaseName.length; i++) {
+                    sumOfCodes += lowerCaseName.charCodeAt(i);
+                }
+
+                // If the sum is even, they're nice. If odd, they're naughty.
+                if (sumOfCodes % 2 === 0) {
+                    verdict = `${name}, the Elves' ledger shows you are on the Nice List! Keep up the good work!`;
+                    themeClass = "bg-green-100 border-christmas-green text-christmas-green";
+                } else {
+                    verdict = `${name}, the Reindeer data suggests you are leaning toward the Naughty List! Better be good!`;
+                    themeClass = "bg-red-100 border-christmas-red text-christmas-red";
+                }
+            }
+
+            // Display result
+            resultDiv.style.display = 'block';
+            resultDiv.className = `mt-6 text-center text-xl font-bold p-3 rounded-lg border-2 ${themeClass}`;
+            resultDiv.innerHTML = verdict;
+        }
+
+
+        // --- Letter Submission Logic ---
+        function submitLetter() {
+            const letterContent = document.getElementById('letterContent');
+            const confirmationDiv = document.getElementById('letterConfirmation');
+
+            if (letterContent.value.trim().length < 50) {
+                confirmationDiv.style.display = 'block';
+                confirmationDiv.className = "mt-4 text-center text-lg font-semibold text-christmas-red";
+                confirmationDiv.innerHTML = "Your letter seems a bit short. Tell Santa more about what you want!";
+                return;
+            }
+
+            // Simulate sending the letter (since we can't send actual emails)
+            confirmationDiv.style.display = 'block';
+            confirmationDiv.className = "mt-4 text-center text-lg font-semibold text-christmas-green";
+            confirmationDiv.innerHTML = "Letter received! Santa's Elves have confirmed the Magic Mail delivery. Thank you!";
+
+            // Clear the textarea after submission
+            letterContent.value = "";
+
+            // Hide the confirmation after a few seconds
+            setTimeout(() => {
+                confirmationDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // --- Snow Effect Generator ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const snowContainer = document.getElementById('snow-container');
+            const numSnowflakes = 50;
+
+            for (let i = 0; i < numSnowflakes; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snowflake');
+
+                // Random size (2px to 6px)
+                const size = Math.random() * 4 + 2;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+
+                // Random starting position (0% to 100% width)
+                flake.style.left = `${Math.random() * 100}vw`;
+
+                // Random animation duration (10s to 30s)
+                const duration = Math.random() * 20 + 10;
+                flake.style.animationDuration = `${duration}s`;
+
+                // Random animation delay (to spread them out)
+                flake.style.animationDelay = `-${Math.random() * 30}s`;
+
+                // Random opacity
+                flake.style.opacity = Math.random();
+
+                snowContainer.appendChild(flake);
+            }
+        });
+    </script>
+</body>
+</html>
